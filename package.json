@@ -29,5 +29,10 @@
   },
   "engines": {
     "node": ">=22.6"
+  },
+  "overrides": {
+    "@sentry/bundler-plugins": {
+      "glob": "^14.0.3"
+    }
   }
 }
