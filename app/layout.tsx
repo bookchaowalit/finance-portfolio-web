@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notoThai, preloadFonts } from "./fonts";
+import { latinFonts, notoThai, preloadFonts } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  preloadFonts(notoThai);
+  preloadFonts(latinFonts, notoThai);
   return (
     <html lang="th" className={notoThai.variable}>
       <body>

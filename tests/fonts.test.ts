@@ -26,3 +26,7 @@ test("preloaded fonts are ones the CSS uses", () => {
 test("the build does not fetch fonts from Google", () => {
   for (const file of ["app/fonts.ts", "app/layout.tsx"]) assert.doesNotMatch(read(file), /from ["']next\/font\/google["']/);
 });
+
+test("the page does not fetch fonts from Google", () => {
+  for (const file of ["app/fonts.css", "app/globals.css", "app/layout.tsx"]) assert.doesNotMatch(read(file), /fonts\.(googleapis|gstatic)\.com/);
+});

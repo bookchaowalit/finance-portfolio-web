@@ -11,6 +11,16 @@ export const notoThai = {
   ],
 };
 
+// Text, headings and figures. globals.css names these families itself, so there is no class to set.
+export const latinFonts = {
+  preload: [
+    "/fonts/dm-mono-400-latin.e1896b13.woff2",
+    "/fonts/dm-mono-500-latin.9964608a.woff2",
+    "/fonts/manrope-latin.8c2def02.woff2",
+    "/fonts/space-grotesk-latin.06408904.woff2",
+  ],
+};
+
 /** Asks for the main files before the CSS is read. Call it in the layout with the fonts the page uses. */
 export function preloadFonts(...fonts: { readonly preload: readonly string[] }[]) {
   for (const href of fonts.flatMap((font) => font.preload)) {
