@@ -21,7 +21,7 @@ What is known to fall outside is under Known gaps.
 | 9 | The period check accepts calendar months only | `tests/finance-contract.test.ts`: "reporting period selection accepts only calendar months" |
 | 10 | Error reports are off when `SENTRY_DSN` is unset or blank | `tests/sentry.test.ts`: "stays disabled when SENTRY_DSN is unset or blank" |
 | 11 | A report carries no request, user, extra data, tags or breadcrumbs, and an exception message that is not the app's own is redacted | `tests/sentry.test.ts`: "drops request, user, extra, tags and breadcrumbs…", "redacts exception messages…" |
-| 12 | The files that the test reads name no Google font address | `tests/fonts.test.ts`: "the page does not fetch fonts from Google" |
+| 12 | The files that the test reads name neither `fonts.googleapis.com` nor `fonts.gstatic.com` | `tests/fonts.test.ts`: "the page does not fetch fonts from Google" |
 
 ## Known gaps
 
@@ -32,5 +32,5 @@ Found while this page was reviewed on 2027-01-01. The code is unchanged.
 - When the summary fails, every panel is hidden; when risk readiness has the wrong shape, the reconciliation queue is hidden too.
 - Amounts with more decimals than the currency has can show a gain of one minor unit that does not exist.
 - A holding sent without the field `current_value` (not `null`, but missing) and without a valuation is counted as priced, at zero.
-- The loader reads at most 100 pages. When page 100 points to another page, that endpoint is marked as failed.
+- The loader reads at most 100 pages of each endpoint. When page 100 points to another page, that endpoint is marked as failed.
 - When accounts fail, the count of active accounts at the top still comes from the summary.
