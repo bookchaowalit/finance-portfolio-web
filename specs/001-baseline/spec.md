@@ -5,18 +5,30 @@ Written 2027-01-01 from the code and its tests. It adds no requirement: purpose,
 
 ## Acceptance criteria
 
-Each line is proven by the test beside it; CI runs all of them (`npm test`).
+Each line describes the case that the named test runs, and no more. CI runs all of them (`npm test`).
+What is known to fall outside is under Known gaps.
 
-| # | The system must | Test |
+| # | Case | Test |
 | --- | --- | --- |
-| 1 | read finance data only through the authenticated, read-only BookFinance API v1 | `tests/finance-contract.test.ts`: "dashboard consumer uses only the authenticated finance read model" |
-| 2 | show the setup state when the API is not configured, not zero balances | `tests/page.test.tsx`: "without API configuration the page shows the setup state…" |
-| 3 | say that an endpoint failed, and never show the failure as an empty or zero panel | `tests/page.test.tsx`: "a failed endpoint is reported…"; `tests/finance-contract.test.ts`: "dashboard exposes a partial endpoint failure…" |
-| 4 | close only the panel of an endpoint whose answer has the wrong shape | `tests/finance-contract.test.ts`: "a malformed endpoint payload fails closed for that endpoint only" |
-| 5 | read every page of holdings and valuations before it shows a total | `tests/finance-contract.test.ts`: "dashboard follows pagination for complete portfolio reads" |
-| 6 | add money in whole minor units, without rounding drift | `tests/finance-contract.test.ts`: "money totals are summed in minor units…", "portfolio totals and gain/loss are exact…" |
-| 7 | leave other currencies and holdings without a price out of the known value | `tests/finance-contract.test.ts`: "portfolio snapshot excludes other currencies…"; `tests/page.test.tsx`: "holdings without any price are counted as unpriced…" |
-| 8 | use the latest valuation, and not fall back to an old number when the latest has no price | `tests/finance-contract.test.ts`: "portfolio projection prefers the latest valuation snapshot…" |
-| 9 | accept only calendar months as the reporting period | `tests/finance-contract.test.ts`: "reporting period selection accepts only calendar months" |
-| 10 | send no error report without `SENTRY_DSN`, and no request, user or free text in one | `tests/sentry.test.ts`: "stays disabled when SENTRY_DSN is unset or blank", "drops request, user, extra, tags and breadcrumbs…", "redacts exception messages…" |
-| 11 | take its fonts from its own files | `tests/fonts.test.ts`: "the page does not fetch fonts from Google" |
+| 1 | Every request goes to the BookFinance API v1 path with the bearer token | `tests/finance-contract.test.ts`: "dashboard consumer uses only the authenticated finance read model" |
+| 2 | Without API settings the page shows the setup state and no portfolio value | `tests/page.test.tsx`: "without API configuration the page shows the setup state…" |
+| 3 | When accounts and valuations fail, the page names them, shows no portfolio total and does not say that there are no accounts | `tests/page.test.tsx`: "a failed endpoint is reported…" |
+| 4 | The loader reads every page of holdings and valuations | `tests/finance-contract.test.ts`: "dashboard follows pagination for complete portfolio reads" |
+| 5 | Amounts that are already in whole minor units add up exactly | `tests/finance-contract.test.ts`: "money totals are summed in minor units…", "portfolio totals and gain/loss are exact…" |
+| 6 | Holdings in another currency, or whose price is `null`, stay out of the known value | `tests/finance-contract.test.ts`: "portfolio snapshot excludes other currencies…" |
+| 7 | A holding whose price is `null` is counted as unpriced | `tests/page.test.tsx`: "holdings without any price are counted as unpriced…" |
+| 8 | A latest valuation without a price does not fall back to the old value of the holding | `tests/finance-contract.test.ts`: "portfolio projection prefers the latest valuation snapshot…" |
+| 9 | The period check accepts calendar months only | `tests/finance-contract.test.ts`: "reporting period selection accepts only calendar months" |
+| 10 | Error reports are off when `SENTRY_DSN` is unset or blank | `tests/sentry.test.ts`: "stays disabled when SENTRY_DSN is unset or blank" |
+| 11 | A report carries no request, user, extra data, tags or breadcrumbs, and an exception message that is not the app's own is redacted | `tests/sentry.test.ts`: "drops request, user, extra, tags and breadcrumbs…", "redacts exception messages…" |
+| 12 | The page asks Google for no fonts | `tests/fonts.test.ts`: "the page does not fetch fonts from Google" |
+
+## Known gaps
+
+Found while this page was reviewed on 2027-01-01. The code is unchanged.
+
+- When transactions fail, the page names the failure but still shows `0` items; when reconciliations fail, the queue can look empty and the
+  difference can read zero.
+- When the summary fails, every panel is hidden; when risk readiness has the wrong shape, the reconciliation queue is hidden too.
+- Amounts with more decimals than the currency has can show a gain of one minor unit that does not exist.
+- A holding sent without the field `current_value` (not `null`, but missing) is counted as priced, at zero.

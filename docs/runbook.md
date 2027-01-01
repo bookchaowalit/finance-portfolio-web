@@ -19,11 +19,11 @@ The API token stays on the server. Never give it a name that starts with `NEXT_P
 
 | What the page shows | Meaning |
 | --- | --- |
-| no panel marked as unavailable | every endpoint answered |
-| the setup state | the address or the token of the finance API is missing |
-| a panel marked as unavailable | that endpoint failed or answered in the wrong shape; the other panels still show what did load |
+| the dashboard without a list of failed endpoints | every endpoint answered |
+| the setup state | the token is missing, or the summary could not be read: no answer, an HTTP error or a wrong shape |
+| a list of failed endpoints | those did not load. Do not trust a zero or an empty list that belongs to one of them |
 
-Look at the finance API first when several panels fail together. The app keeps no data of its own.
+Without an address the app asks `http://127.0.0.1:3001`. Look at the finance API first when several endpoints fail together. The app keeps no data of its own.
 
 ## Way back
 
