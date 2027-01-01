@@ -14,14 +14,14 @@ What is known to fall outside is under Known gaps.
 | 2 | Without an API token the page shows the setup state and no portfolio value | `tests/page.test.tsx`: "without API configuration the page shows the setup state…" |
 | 3 | When accounts and valuations fail, the page names them, shows no portfolio total, and the accounts panel says that it could not load | `tests/page.test.tsx`: "a failed endpoint is reported…" |
 | 4 | The loader reads both pages when holdings and valuations come in two pages | `tests/finance-contract.test.ts`: "dashboard follows pagination for complete portfolio reads" |
-| 5 | Ordinary amounts that binary fractions get wrong, such as the ones in the tests, add up exactly to the minor unit | `tests/finance-contract.test.ts`: "money totals are summed in minor units…", "portfolio totals and gain/loss are exact…" |
+| 5 | The baht amounts in the tests add up without float drift, and each yen amount is rounded before it is added | `tests/finance-contract.test.ts`: "money totals are summed in minor units…", "portfolio totals and gain/loss are exact…" |
 | 6 | Holdings in another currency, or whose price is `null`, stay out of the known value | `tests/finance-contract.test.ts`: "portfolio snapshot excludes other currencies…" |
-| 7 | A holding whose price is `null` is counted as unpriced | `tests/page.test.tsx`: "holdings without any price are counted as unpriced…" |
+| 7 | A holding whose `current_value` is `null` and that has no valuation is counted as unpriced | `tests/page.test.tsx`: "holdings without any price are counted as unpriced…" |
 | 8 | A latest valuation without a price does not fall back to the old value of the holding | `tests/finance-contract.test.ts`: "portfolio projection prefers the latest valuation snapshot…" |
 | 9 | The period check accepts calendar months only | `tests/finance-contract.test.ts`: "reporting period selection accepts only calendar months" |
 | 10 | Error reports are off when `SENTRY_DSN` is unset or blank | `tests/sentry.test.ts`: "stays disabled when SENTRY_DSN is unset or blank" |
 | 11 | A report carries no request, user, extra data, tags or breadcrumbs, and an exception message that is not the app's own is redacted | `tests/sentry.test.ts`: "drops request, user, extra, tags and breadcrumbs…", "redacts exception messages…" |
-| 12 | The source of the page names no Google font address | `tests/fonts.test.ts`: "the page does not fetch fonts from Google" |
+| 12 | The files that the test reads name no Google font address | `tests/fonts.test.ts`: "the page does not fetch fonts from Google" |
 
 ## Known gaps
 
@@ -32,5 +32,5 @@ Found while this page was reviewed on 2027-01-01. The code is unchanged.
 - When the summary fails, every panel is hidden; when risk readiness has the wrong shape, the reconciliation queue is hidden too.
 - Amounts with more decimals than the currency has can show a gain of one minor unit that does not exist.
 - A holding sent without the field `current_value` (not `null`, but missing) and without a valuation is counted as priced, at zero.
-- The loader stops after 100 pages and then marks that endpoint as failed.
+- The loader reads at most 100 pages. When page 100 points to another page, that endpoint is marked as failed.
 - When accounts fail, the count of active accounts at the top still comes from the summary.
