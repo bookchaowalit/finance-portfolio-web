@@ -15,7 +15,8 @@ The API token stays on the server. Never give it a name that starts with `NEXT_P
 
 ## Check that it works
 
-`bash scripts/check.sh` runs lint, tests, type check and build. Then open `http://localhost:3000`:
+`bash scripts/check.sh` runs lint, tests, type check and build. With the app started, open
+`http://localhost:3000`:
 
 | What the page shows | Meaning |
 | --- | --- |
